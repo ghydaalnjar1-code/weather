@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تطبيق الطقس - غيداء النجار</title>
+<style>
+* { box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background: #0f0f1a; color: white; margin: 0; }
+header { background: #1a1a2e; padding: 25px; border-bottom: 3px solid #ffcc00; text-align: center; }
+header h1 { color: #ffcc00; margin: 5px; }
+.container { max-width: 600px; margin: auto; padding: 20px; }
+.search-box { display: flex; gap: 10px; }
+input { flex: 1; padding: 14px; border-radius: 10px; border: 1px solid #444; background: #1e1e2e; color: white; font-size: 16px; }
+button { background: #ffcc00; border: none; padding: 14px 25px; border-radius: 10px; font-weight: bold; cursor: pointer; }
+.card { background: #1e1e2e; padding: 25px; border-radius: 15px; margin-top: 20px; text-align: center; display: none; }
+.temp { font-size: 60px; font-weight: bold; color: #ffcc00; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+.box { background: #2a2a3d; padding: 12px; border-radius: 10px; }
+.recent { margin-top: 20px; }
+.recent button { background: #2a2a3d; color: white; margin: 5px; padding: 8px 15px; }
+.recent button:hover { background: #3a3a55; }
+footer { text-align: center; color: #aaa; padding: 20px; font-size: 13px; }
+#status { text-align: center; margin-top: 10px; color: #ffcc00; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>المهمة 01 - تطبيق الطقس</h1>
+<p>الأسبوع 10 — واجهة API Fetch والتخزين المحلي (localStorage) | غيداء النجار</p>
+</header>
+
+<div class="container">
+<div class="search-box">
+<input id="cityInput" type="text" placeholder="اكتب اسم المدينة (مثلاً: Gaza أو London أو Tokyo)...">
+<button onclick="searchWeather()">بحث</button>
+</div>
+<p id="status"></p>
+
+<div class="recent">
+<b>عمليات البحث الأخيرة:</b>
+<div id="recentList"></div>
+<button onclick="clearRecent()" style="background:#5c1a2a; color:#ff5b7a;">مسح السجل</button>
+</div>
+
+<div id="result" class="card">
+<h2 id="cityName">-</h2>
+<div id="icon" style="font-size:50px;">☀️</div>
+<div class="temp"><span id="temp">-</span>°C</div>
+<p id="desc">-</p>
+<div class="grid">
+<div class="box">🌡️ المحسوسة<br><b id="feels">-</b></div>
+<div class="box">💧 الرطوبة<br
